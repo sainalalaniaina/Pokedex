@@ -1,9 +1,52 @@
+.type-normal   { --type-color: #A8A77A; }
+.type-fire     { --type-color: #EE8130; }
+.type-water    { --type-color: #6390F0; }
+.type-electric { --type-color: #F7D02C; }
+.type-grass    { --type-color: #7AC74C; }
+.type-ice      { --type-color: #96D9D6; }
+.type-fighting { --type-color: #C22E28; }
+.type-poison   { --type-color: #A33EA1; }
+.type-ground   { --type-color: #E2BF65; }
+.type-flying   { --type-color: #A98FF3; }
+.type-psychic  { --type-color: #F95587; }
+.type-bug      { --type-color: #A6B91A; }
+.type-rock     { --type-color: #B6A136; }
+.type-ghost    { --type-color: #735797; }
+.type-dragon   { --type-color: #6F35FC; }
+.type-dark     { --type-color: #705746; }
+.type-steel    { --type-color: #B7B7CE; }
+.type-fairy    { --type-color: #D685AD; }
+
 .pokemon-grid {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 1.5rem;
   margin-top: 2rem;
+}
+
+.pokemon-search {
+  display: block;
+  width: min(100%, 28rem);
+  margin: 1.5rem auto 0;
+  padding: 0.85rem 1rem;
+  border: 2px solid #d6bd73;
+  border-radius: 999px;
+  background-color: #fffdf6;
+  color: #242424;
+  font: inherit;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pokemon-search::placeholder {
+  color: #777;
+}
+
+.pokemon-search:focus {
+  outline: none;
+  border-color: #b58b24;
+  box-shadow: 0 0 0 4px rgba(181, 139, 36, 0.2);
 }
 
 .pokemon-card {
@@ -44,9 +87,160 @@
 }
 
 .type-badge {
-  font-size: 0.75rem;
-  padding: 0.2rem 0.6rem;
-  border-radius: 15px;
-  background: #ddd;
+  display: inline-block;
+  padding: 3px 12px;
+  margin: 0 4px;
+  border-radius: 12px;
+  background-color: var(--type-color, #777);
+  color: white;
+  font-size: 14px;
   text-transform: capitalize;
+}
+
+.pokemon-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  margin: 16px 0 16px 16px;
+  padding: 10px 16px;
+  border: 1px solid #d6bd73;
+  border-radius: 999px;
+  background-color: #fffdf6;
+  color: #5b4716;
+  text-decoration: none;
+  font-weight: bold;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.back-link:hover,
+.back-link:focus-visible {
+  background-color: #f5e2bf;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+  transform: translateY(-2px);
+}
+
+.back-link:focus-visible {
+  outline: 3px solid rgba(181, 139, 36, 0.4);
+  outline-offset: 3px;
+}
+
+.detail {
+  max-width: 500px;
+  margin: 0 auto 24px;
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.detail-header {
+  padding: 24px;
+  text-align: center;
+  color: white;
+  background-color: var(--type-color, #777);
+}
+
+.detail-header img {
+  max-width: 100%;
+  height: auto;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+}
+
+.detail-header h1 {
+  margin: 8px 0 12px;
+  text-transform: capitalize;
+}
+
+.detail-body {
+  padding: 24px;
+}
+
+.detail-body h2 {
+  margin: 24px 0 8px;
+  font-size: 20px;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 4px;
+}
+
+.info {
+  display: flex;
+  justify-content: space-around;
+  text-align: center;
+  padding: 12px;
+  background: #f7f7fa;
+  border-radius: 12px;
+  color: #666;
+}
+
+.info strong {
+  display: block;
+  font-size: 20px;
+  color: #222;
+}
+
+.detail-body ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.detail-body li {
+  margin: 4px 0;
+  text-transform: capitalize;
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.stat-name {
+  width: 130px;
+  font-size: 14px;
+  text-transform: capitalize;
+}
+
+.stat strong {
+  width: 32px;
+  text-align: right;
+}
+
+.stat-bar {
+  flex: 1;
+  height: 10px;
+  appearance: none;
+  border: none;
+  border-radius: 5px;
+  background: #e5e5ea;
+  overflow: hidden;
+}
+
+.stat-bar::-webkit-progress-bar {
+  background: #e5e5ea;
+}
+
+.stat-bar::-webkit-progress-value {
+  background: #7ac74c;
+  border-radius: 5px;
+}
+
+.stat-bar::-moz-progress-bar {
+  background: #7ac74c;
+  border-radius: 5px;
+}
+
+@media (max-width: 520px) {
+  .detail {
+    margin: 0 12px 24px;
+  }
+
+  .stat-name {
+    width: 100px;
+  }
 }
